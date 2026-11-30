@@ -2,13 +2,15 @@
 
 متجر عراقي بواجهة عربية RTL يستقبل الطلبات عبر واتساب.
 
+> 🤖 **للذكاء الاصطناعي والمطورين:** اقرأ [AI_GUIDE.md](./AI_GUIDE.md) أولاً — فيه كل شي عن المشروع: المنتجات، الأدمن، النشر، الدومين، وآخر التحديثات.
+
 - 🌐 **الموقع:** https://balyiq.site
 - 🔐 **لوحة الأدمن:** تفتح بس من رابطها الخاص `admin.balyiq.site/<المفتاح>`. المفتاح بمتغير Vercel اسمه `ADMIN_PATH_KEY` (بمشروعي balyiq-store و balyiq-api) وما ينكتب بالكود. أي رابط ثاني على admin.balyiq.site يطلع 404.
 - 📦 **سيرفر الطلبات:** https://api.balyiq.site (المجلد `ph-api/`)
 
 ## كيف يشتغل
 
-الموقع ثابت (React) ومنشور على GitHub Pages. ما في سيرفر ولا قاعدة بيانات:
+الموقع ثابت (React) ومنشور على Vercel (مشروع `balyiq-store`). المنتجات ما إلها قاعدة بيانات، والطلبات تنحفظ بسيرفر `ph-api/` (مشروع `balyiq-api`):
 
 | الشي | مكانه |
 |---|---|
@@ -16,7 +18,7 @@
 | صور المنتجات | `frontend/public/images/products/` |
 | واجهة المتجر | `frontend/src/App.js` |
 | لوحة الأدمن | `frontend/src/admin/` |
-| النشر التلقائي | `.github/workflows/deploy-pages.yml` |
+| النشر التلقائي | Vercel من فرع `main` (ونسخة تجريبية على GitHub Pages) |
 
 أي تعديل ينرفع على فرع `main` يبني الموقع وينشره تلقائياً خلال دقيقتين تقريباً.
 
@@ -30,21 +32,14 @@
 
 ### الإعداد (مرة وحدة)
 
-1. **رمز GitHub للدخول:** من [صفحة إنشاء الرمز](https://github.com/settings/personal-access-tokens/new) اختر
-   Only select repositories ← `Ph`، ثم Repository permissions ← **Contents: Read and write**.
-2. **مفتاح Claude API** (اختياري، لقراءة الاسم والوصف من الصورة): يضاف من تبويب «الإعدادات» في اللوحة.
-   بدون المفتاح يشتغل شيل الخلفية فقط.
-
-الرمز والمفتاح ينحفظون في متصفح الأدمن فقط، وما ينكتبون في الكود أبداً.
+كل المفاتيح بمتغيرات Vercel لمشروع `balyiq-api` (مو بالمتصفح ولا بالكود): `ADMIN_PASSWORD`، `ADMIN_PATH_KEY`،
+`STORE_GITHUB_TOKEN` (رمز GitHub بصلاحية Contents: Read and write على `Phxxxxx`)، و`GROQ_API_KEY` للذكاء.
+التفاصيل بـ [AI_GUIDE.md](./AI_GUIDE.md).
 
 ## تخصيص سريع
 
-في `frontend/src/App.js`:
-
-```js
-const WHATSAPP_NUMBER = "9647832882348"; // رقم استقبال الطلبات
-const DELIVERY_FEE = 5000;               // رسوم التوصيل
-```
+رقم الواتساب، رسوم التوصيل، اسم المتجر وشريط الإعلان تتغير من تبويب «إعدادات الموقع» بالأدمن
+(القيم الافتراضية بـ `frontend/src/siteSettings.js`).
 
 ## التشغيل المحلي
 
