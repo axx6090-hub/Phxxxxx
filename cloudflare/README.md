@@ -13,3 +13,9 @@
 - **الأسرار** (تنضاف من لوحة Cloudflare كـ Secret، مو بالكود): `ADMIN_PASSWORD`، `ADMIN_PATH_KEY`، `ADMIN_URL`، `STORE_GITHUB_TOKEN`، `GROQ_API_KEY` على `balyiq`، و `ADMIN_PATH_KEY` على `balyiq-admin`.
 - **نقل الطلبات القديمة:** `POST /api/import` (للأدمن فقط) ياخذ `{ orders: [...] }` من السيرفر القديم وما يكرر طلب موجود.
 - بوت واتساب للطلبات (الملغي) و Web Push مو مفعّلين هنا.
+
+## إعداد Cloudflare (Workers Builds)
+
+- العامل `balyiq` (المتجر + API): الفرع `cloudflare`، أمر البناء `bash cloudflare/build.sh`، أمر النشر `cd cloudflare && npx wrangler deploy -c wrangler.store.jsonc`.
+- العامل `balyiq-admin` (لوحة الإدارة): نفس أمر البناء، أمر النشر `cd cloudflare && npx wrangler deploy -c wrangler.admin.jsonc`.
+- قاعدة البيانات: D1 باسم `balyiq-orders`.
