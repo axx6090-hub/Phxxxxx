@@ -15,7 +15,7 @@
     "directory": "../frontend/build",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/__status"]
   },
   "d1_databases": [
     { "binding": "DB", "database_name": "balyiq-orders", "database_id": "da3c9f66-e26d-47f3-8a64-723b2b8e7fe9" }
