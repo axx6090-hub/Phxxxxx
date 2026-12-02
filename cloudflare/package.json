@@ -1,0 +1,15 @@
+{
+  "name": "balyiq-cloudflare",
+  "private": true,
+  "type": "module",
+  "description": "Builds the صيدلية أيمن store, admin and orders API for Cloudflare Workers (static assets + D1)",
+  "scripts": {
+    "build": "bash build.sh",
+    "deploy:store": "wrangler deploy -c wrangler.store.jsonc",
+    "deploy:admin": "wrangler deploy -c wrangler.admin.jsonc"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0",
+    "wrangler": "^4.40.0"
+  }
+}

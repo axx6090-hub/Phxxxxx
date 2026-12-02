@@ -1,0 +1,24 @@
+// The admin panel: admin.balyiq.site (and balyiq-admin.<account>.workers.dev for testing).
+// It opens only on /<ADMIN_PATH_KEY>; /api/* goes to the store worker (service binding API).
+// Build: bash cloudflare/build.sh   Deploy: cd cloudflare && npx wrangler deploy -c wrangler.admin.jsonc
+// Secret (dashboard → Workers → balyiq-admin → Settings → Variables and Secrets): ADMIN_PATH_KEY
+{
+  "name": "balyiq-admin",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "alias": {
+    "@vercel/blob": "./shims/vercel-blob.js",
+    "web-push": "./shims/web-push.js"
+  },
+  "assets": {
+    "directory": "../frontend/build",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "services": [{ "binding": "API", "service": "balyiq" }],
+  "vars": { "ROLE": "admin" },
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}

@@ -1,14 +1,26 @@
 import hosts from "../imageHosts.json";
 
-// Product photos go through Vercel's image optimizer: resized to the size shown and
-// sent as WebP, cached on the CDN. Anywhere else (local dev, GitHub Pages) the original is used.
+// Product photos are sent resized to the size shown, as WebP.
+// On Vercel they go through Vercel's image optimizer. On Cloudflare (REACT_APP_HOST=cloudflare)
+// the build already made WebP copies of every photo in /images at /_img/<width>/<path>.webp
+// (cloudflare/make-images.mjs). Anywhere else (local dev, GitHub Pages) the original is used.
 const HOSTS = new Set(hosts);
 const SIZES = [256, 384, 640, 1080];
+const ON_CLOUDFLARE = process.env.REACT_APP_HOST === "cloudflare";
 const onVercel = () => {
+  if (ON_CLOUDFLARE) return false;
   try { return /(^|\.)balyiq\.site$|\.vercel\.app$/.test(window.location.hostname); } catch (e) { return false; }
 };
 
+const cloudflareCopy = (src, w) => {
+  const m = /^\.?(\/images\/[^?#]+)\.(jpe?g|png|webp)((?:\?[^#]*)?)$/i.exec(String(src));
+  if (!m) return src;
+  const width = SIZES.find((s) => s >= w) || SIZES[SIZES.length - 1];
+  return `/_img/${width}${m[1]}.webp${m[3] || ""}`;
+};
+
 export const optimized = (src, w) => {
+  if (src && ON_CLOUDFLARE) return cloudflareCopy(src, w);
   if (!src || !onVercel()) return src;
   let url = "";
   if (/^\.?\/images\//.test(src)) url = src.replace(/^\./, "");

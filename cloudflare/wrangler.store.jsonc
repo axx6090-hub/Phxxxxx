@@ -1,0 +1,31 @@
+// The public store + orders API: balyiq.site, api.balyiq.site (and balyiq.<account>.workers.dev for testing).
+// Build: bash cloudflare/build.sh   Deploy: cd cloudflare && npx wrangler deploy -c wrangler.store.jsonc
+// Secrets (Cloudflare dashboard → Workers → balyiq → Settings → Variables and Secrets, type Secret):
+//   ADMIN_PASSWORD, ADMIN_PATH_KEY, ADMIN_URL, STORE_GITHUB_TOKEN, GROQ_API_KEY
+{
+  "name": "balyiq",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "alias": {
+    "@vercel/blob": "./shims/vercel-blob.js",
+    "web-push": "./shims/web-push.js"
+  },
+  "assets": {
+    "directory": "../frontend/build",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "balyiq-orders", "database_id": "REPLACE_WITH_D1_ID" }
+  ],
+  "vars": {
+    "ROLE": "store",
+    "CATALOG_URL": "https://assets.local/staticData.json",
+    "BLOB_STORE_ID": "cloudflare-d1"
+  },
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}

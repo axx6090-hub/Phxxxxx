@@ -17,7 +17,7 @@ const FONTS = "fonts-v1";
 const MEDIA_MAX = 300;
 const NAV_TIMEOUT_MS = 3000;
 // The admin site keeps no copies at all: it must always show live orders and settings.
-const NO_CACHE = /^admin\./.test(self.location.hostname);
+const NO_CACHE = /^(admin|balyiq-admin)\./.test(self.location.hostname);
 
 // Save the page and its code now, so the next visit doesn't wait for the internet.
 const precache = async () => {
@@ -114,7 +114,7 @@ self.addEventListener("fetch", (event) => {
   if (NO_CACHE) return;
   if (url.origin === self.location.origin) {
     if (url.pathname.startsWith("/static/")) event.respondWith(staticFile(req));
-    else if (url.pathname.startsWith("/_vercel/image") || url.pathname.startsWith("/images/")) event.respondWith(fresh(event, MEDIA, MEDIA_MAX));
+    else if (url.pathname.startsWith("/_vercel/image") || url.pathname.startsWith("/_img/") || url.pathname.startsWith("/images/")) event.respondWith(fresh(event, MEDIA, MEDIA_MAX));
     else if (/\.(png|jpg|jpeg|webp)$/.test(url.pathname)) event.respondWith(fresh(event, MEDIA, MEDIA_MAX));
     return; // version.json, sw files, manifest, API calls: straight to the internet
   }
@@ -127,7 +127,7 @@ self.addEventListener("fetch", (event) => {
 self.addEventListener("message", (event) => {
   const data = event.data || {};
   if (data.type !== "warm" || NO_CACHE || !Array.isArray(data.urls)) return;
-  const urls = data.urls.filter((u) => typeof u === "string" && u.startsWith("/_vercel/image")).slice(0, 60);
+  const urls = data.urls.filter((u) => typeof u === "string" && (u.startsWith("/_vercel/image") || u.startsWith("/_img/"))).slice(0, 60);
   event.waitUntil(
     caches.open(MEDIA).then(async (cache) => {
       for (const u of urls) {

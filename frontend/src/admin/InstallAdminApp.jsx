@@ -19,7 +19,7 @@ const meta = (name) => () => { const el = document.createElement("meta"); el.nam
 
 export const useAdminAppHead = () => {
   useEffect(() => {
-    if (!/^admin\./i.test(window.location.hostname)) return;
+    if (!/^(admin|balyiq-admin)\./i.test(window.location.hostname)) return;
     const base = window.location.pathname.replace(/\/+$/, "");
     if (!base) return;
     setHead('link[rel="manifest"]', link("manifest"), "href", `${base}/manifest.webmanifest`);

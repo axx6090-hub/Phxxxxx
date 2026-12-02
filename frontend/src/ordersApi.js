@@ -1,7 +1,11 @@
-// Orders API (Vercel project "ph-orders-api"): saves orders and notifies the admin.
+// Orders API (ph-api): saves orders and notifies the admin.
 // The admin address always talks to api.balyiq.site: same site, so its session cookie is sent.
-const onAdminHost = typeof window !== "undefined" && /^admin\.balyiq\.site$/i.test(window.location.hostname);
-export const ORDERS_API = (onAdminHost ? "https://api.balyiq.site" : process.env.REACT_APP_ORDERS_API || "https://api.balyiq.site").replace(/\/+$/, "");
+// The Cloudflare test addresses (*.workers.dev) answer /api/* themselves, so they use their own origin.
+const HOST = typeof window !== "undefined" ? window.location.hostname : "";
+const onAdminHost = /^admin\.balyiq\.site$/i.test(HOST);
+const onTestHost = /\.workers\.dev$/i.test(HOST);
+const onTestAdmin = onTestHost && /^balyiq-admin\./i.test(HOST);
+export const ORDERS_API = (onAdminHost ? "https://api.balyiq.site" : onTestHost ? window.location.origin : process.env.REACT_APP_ORDERS_API || "https://api.balyiq.site").replace(/\/+$/, "");
 
 export class ApiError extends Error {
   constructor(status, message) {
@@ -13,7 +17,7 @@ export class ApiError extends Error {
 // The admin site opens only on its private address (admin.balyiq.site/<key>); the login sends
 // that key with the password, so the server refuses a login that didn't come through it.
 export const adminPathKey = () =>
-  onAdminHost ? decodeURIComponent((window.location.pathname.split("/").filter(Boolean)[0] || "")) : "";
+  onAdminHost || onTestAdmin ? decodeURIComponent((window.location.pathname.split("/").filter(Boolean)[0] || "")) : "";
 
 export const apiRequest = async (path, { method = "GET", body, token, headers: extraHeaders, timeoutMs = 15000 } = {}) => {
   const controller = typeof AbortController !== "undefined" ? new AbortController() : null;

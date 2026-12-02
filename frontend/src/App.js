@@ -1465,7 +1465,7 @@ const CookieConsent = () => {
 // REACT_APP_ADMIN=1); the public store has no admin page. frontend/middleware.js gives every other
 // admin.* address a 404, and the server checks the key and the password.
 const IS_ADMIN_BUILD = process.env.REACT_APP_ADMIN === "1" ||
-  (typeof window !== "undefined" && /^admin\./i.test(window.location.hostname));
+  (typeof window !== "undefined" && /^(admin|balyiq-admin)\./i.test(window.location.hostname));
 
 const AdminApp = () => {
   useEffect(() => {

@@ -69,7 +69,7 @@
     </script>
         <!-- Vercel Web Analytics (free): counts store visitors; skipped on the admin site -->
         <script>
-            if (location.hostname !== "admin.balyiq.site") {
+            if (location.hostname !== "admin.balyiq.site" && "%REACT_APP_HOST%" !== "cloudflare") {
                 window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
                 var vaScript = document.createElement("script");
                 vaScript.defer = true;

@@ -53,13 +53,13 @@ export const setupInstall = () => {
       navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
       // A few seconds after the store opens, save the photos of the products on this page
       // on the phone, so scrolling and the next visit show them at once.
-      if (!/^admin\./.test(window.location.hostname)) {
+      if (!/^(admin|balyiq-admin)\./.test(window.location.hostname)) {
         setTimeout(() => {
           navigator.serviceWorker.ready
             .then((reg) => {
               const saveData = navigator.connection && navigator.connection.saveData;
               if (!reg.active || saveData) return;
-              const urls = [...document.querySelectorAll('img[src^="/_vercel/image"]')].map((i) => {
+              const urls = [...document.querySelectorAll('img[src^="/_vercel/image"], img[src^="/_img/"]')].map((i) => {
                 try { const u = new URL(i.currentSrc || i.src, window.location.href); return u.pathname + u.search; } catch (e) { return i.getAttribute("src"); }
               });
               reg.active.postMessage({ type: "warm", urls: [...new Set(urls)].slice(0, 40) });
