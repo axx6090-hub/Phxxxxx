@@ -19,3 +19,8 @@
 - العامل `balyiq` (المتجر + API): الفرع `cloudflare`، أمر البناء `bash cloudflare/build.sh`، أمر النشر `cd cloudflare && npx wrangler deploy -c wrangler.store.jsonc`.
 - العامل `balyiq-admin` (لوحة الإدارة): نفس أمر البناء، أمر النشر `cd cloudflare && npx wrangler deploy -c wrangler.admin.jsonc`.
 - قاعدة البيانات: D1 باسم `balyiq-orders`.
+
+## قبل التحويل
+
+- طلبات التجربة على الرابط التجريبي تنمسح من جدول `blobs` بقاعدة D1 قبل نقل الطلبات الحقيقية، حتى يكمل الترقيم من آخر رقم بـ Vercel.
+- الطلبات تنقل بـ `POST /api/import` (للأدمن فقط).
