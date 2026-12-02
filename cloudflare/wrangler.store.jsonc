@@ -23,7 +23,10 @@
   "vars": {
     "ROLE": "store",
     "CATALOG_URL": "https://assets.local/staticData.json",
-    "BLOB_STORE_ID": "cloudflare-d1"
+    "BLOB_STORE_ID": "cloudflare-d1",
+    // admin product/photo edits commit here; the test site builds from this branch, so the live
+    // Vercel site (built from main) is never touched. Switch to "main" at cutover.
+    "STORE_BRANCH": "cloudflare"
   },
   "workers_dev": true,
   "preview_urls": false,

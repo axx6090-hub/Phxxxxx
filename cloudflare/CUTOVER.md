@@ -25,6 +25,7 @@
    - Security → WAF → Rate limiting rule على `/api/orders` و `/api/admin/login`.
    - Bot Fight Mode شغال.
    - Web Analytics لـ `balyiq.site`.
+7b. **فرع البيانات:** دمج `cloudflare` بـ `main`، وخلي فرع الإنتاج بـ Workers Builds لـ العاملين `main`، وغيّر `STORE_BRANCH` بـ `wrangler.store.jsonc` لـ `main`. حتى تعديلات المنتجات من الأدمن تبني موقع Cloudflare.
 8. **فحص:** المتجر، صفحة منتج، طلب تجربة (وبعدين امسحه)، دخول الأدمن من رابطه الخاص، الإيميل.
 9. **Vercel:** يبقى شغال كاحتياط. إلغاؤه أو تنزيله بس بموافقة صاحب الموقع.
 
