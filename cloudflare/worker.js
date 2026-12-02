@@ -205,6 +205,18 @@ export default {
       return handleApi(request, url, env, ctx);
     }
 
+    // setup check: says only whether the private keys are set, never their values
+    if (url.pathname === "/__status") {
+      const keyLen = String(env.ADMIN_PATH_KEY || "").trim().length;
+      const body = {
+        role: env.ROLE || "store",
+        adminPathKeySet: keyLen > 0,
+        adminPathKeyLongEnough: keyLen >= 24,
+        adminPathKeyLooksLikeUrl: /^https?:|\//.test(String(env.ADMIN_PATH_KEY || "").trim()),
+      };
+      return new Response(JSON.stringify(body), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+    }
+
     // www.balyiq.site → balyiq.site
     if (/^www\./i.test(url.hostname)) {
       url.hostname = url.hostname.replace(/^www\./i, "");
