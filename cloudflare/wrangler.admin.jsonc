@@ -18,6 +18,7 @@
   },
   "services": [{ "binding": "API", "service": "balyiq" }],
   "vars": { "ROLE": "admin" },
+  "routes": [{ "pattern": "admin.balyiq.site", "custom_domain": true }],
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": true }

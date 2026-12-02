@@ -24,10 +24,15 @@
     "ROLE": "store",
     "CATALOG_URL": "https://assets.local/staticData.json",
     "BLOB_STORE_ID": "cloudflare-d1",
-    // admin product/photo edits commit here; the test site builds from this branch, so the live
-    // Vercel site (built from main) is never touched. Switch to "main" at cutover.
+    // admin product/photo edits commit here; this branch is the live Cloudflare site's source.
+    // main stays the Vercel backup (see CUTOVER.md step 7b).
     "STORE_BRANCH": "cloudflare"
   },
+  "routes": [
+    { "pattern": "balyiq.site", "custom_domain": true },
+    { "pattern": "www.balyiq.site", "custom_domain": true },
+    { "pattern": "api.balyiq.site", "custom_domain": true }
+  ],
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": true }
