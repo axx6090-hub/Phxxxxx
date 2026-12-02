@@ -8,6 +8,9 @@
 // The API code is the same ph-api/ code that runs on Vercel: a small adapter turns the
 // Worker's Request into the req/res objects those handlers expect, and Vercel Blob is
 // replaced by a D1 table (shims/vercel-blob.js).
+// Shortest admin path key accepted. The owner chose a shorter key than the old 24-character
+// minimum on 2026-12-02; the password login (8 tries per 15 min) still guards the panel.
+const ADMIN_KEY_MIN = 8;
 import { AsyncLocalStorage } from "node:async_hooks";
 import { setDatabase } from "@vercel/blob";
 
@@ -181,7 +184,7 @@ const handleApi = async (request, url, env, ctx) => {
 
 const handleAdmin = async (request, url, env) => {
   const key = String(env.ADMIN_PATH_KEY || "").trim();
-  if (key.length < 24) return notFound(); // never open the panel without a proper private key
+  if (key.length < ADMIN_KEY_MIN) return notFound(); // never open the panel without a private key
   const path = url.pathname;
   if (path === `/${key}` || path === `/${key}/`) {
     const page = await env.ASSETS.fetch(new Request(new URL("/", url), { headers: request.headers }));
@@ -211,7 +214,7 @@ export default {
       const body = {
         role: env.ROLE || "store",
         adminPathKeySet: keyLen > 0,
-        adminPathKeyLongEnough: keyLen >= 24,
+        adminPathKeyLongEnough: keyLen >= ADMIN_KEY_MIN,
         adminPathKeyLooksLikeUrl: /^https?:|\//.test(String(env.ADMIN_PATH_KEY || "").trim()),
       };
       return new Response(JSON.stringify(body), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
